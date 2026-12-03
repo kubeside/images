@@ -1,17 +1,20 @@
 body {
     margin: 0;
+    background: #121212;
+    display: grid;
+    place-items: center;
+    height: 100vh;
 }
 .view {
     display: none;
-    height: 100vh;
+    padding: 1rem;
+    background: white;
 }
 :root[data-active-view="hero"] #hero-view {
-    display: grid;
-    place-items: center;
+    display: block;
 }
 :root[data-active-view="scoreboard"] #scoreboard-view {
-    display: grid;
-    place-items: center;
+    display: block;
 }
 #scores{
   display: grid;
@@ -55,12 +58,14 @@ body {
     right: 0;
     top: 0px;
     padding: 10px;
+    color: white;
 }
 #last-refresh{
   padding: 5px;
   background-color: rgb(189, 186, 186);
   font-weight: normal;
   box-sizing: border-box;
+  color: black;
 }
 
 #background {
@@ -70,6 +75,13 @@ body {
     left: 0;
     height: 100%;
     width: 100%;
+
+    display: grid;
+    --block-size: 2rem;
+    grid-template-columns: repeat(auto-fit, var(--block-size));
+    grid-template-rows: repeat(auto-fit, var(--block-size));
+    gap: 2px;
+    overflow: hidden;
 }
 .domain-suffix {
     font-weight: 300;
@@ -95,4 +107,21 @@ body {
 .user-row > .name {
     animation: z-spin 5s forwards;
     animation-delay: calc(var(--user-id) * 0.25s) !important;
+}
+#background > div {
+    background: #fff;
+    grid-row: calc(var(--y) + 1);
+    &[data-life="4"] {
+        background: #eee;
+    }
+    &[data-life="3"] {
+        background: #ccc;
+    }
+    &[data-life="2"] {
+        background: #aaa;
+    }
+
+    &[data-life="1"] {
+        background: #aaa;
+    }
 }
