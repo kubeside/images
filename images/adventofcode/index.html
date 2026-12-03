@@ -1,52 +1,47 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AdventOfCode</title>
-    <script defer type="module" src="/src/main.ts"></script>
-  </head>
-  <body>
-    <header>
-      <h1 class="main-title">Advent Of Code</h1>
-      <div class="join-info">
-        <h2>Bli med på vår private ledertavle!</h2>
-        <a class="url" href="https://adventofcode.com/">
-          https://adventofcode.com/
-        </a>
-        <p class="join-code-info">
-          Kode: 
-          <span class="join-code">
-            4196945-f0d3d0b8
-          </span>
-        </p>
-      </div>
-    </header>
-    <div class="subtitle">
-      <h2>Ledertavle</h2> 
-      <h2>Sist oppdatert: <span id="last-refresh">aldri</span> </h2>
-    </div>
-    <div id="content">
-      <div id="scores">
-        <div class="row header-row">
-          <span>Rank</span>
-          <span>Navn</span>
-          <span>Dag 1</span>
-          <span>Dag 2</span>
-          <span>Dag 3</span>
-          <span>Dag 4</span>
-          <span>Dag 5</span>
-          <span>Dag 6</span>
-          <span>Dag 7</span>
-          <span>Dag 8</span>
-          <span>Dag 9</span>
-          <span>Dag 10</span>
-          <span>Dag 11</span>
-          <span>Dag 12</span>        
+<html lang="en" data-active-view="hero">
+	<head>
+		<meta charset="UTF-8" />
+		<link rel="icon" type="image/svg+xml" href="/vite.svg" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>AdventOfCode</title>
+		<script defer type="module" src="/src/main.ts"></script>
+		<script defer type="module" src="/src/background.ts"></script>
+		<script defer type="module" src="/src/views.ts"></script>
+	</head>
+	<body>
+        <div id="background"></div>
+        <span id="refresh-warning">Sist oppdatert: <span id="last-refresh">aldri</span></span>
+        <div id="hero-view" class="view">
+            <div id="hero-content">
+                <h1 class="main-title">Advent Of Code<span class="domain-suffix">.com</span></h1>
+                <p class="join-code-info">
+                    Kode: 
+                    <span class="join-code">
+                        4196945-f0d3d0b8
+                    </span>
+                </p>
+            </div>
         </div>
-      </div>
-      <img src="/src/image.png" alt="Beskrivende tekst" class="tree">
-    </div> 
-  </body>
+		<div id="scoreboard-view" class="view">
+			<div id="scores">
+				<div class="row header-row">
+					<span>Rank</span>
+					<span>Navn</span>
+					<span>Dag 1</span>
+					<span>Dag 2</span>
+					<span>Dag 3</span>
+					<span>Dag 4</span>
+					<span>Dag 5</span>
+					<span>Dag 6</span>
+					<span>Dag 7</span>
+					<span>Dag 8</span>
+					<span>Dag 9</span>
+					<span>Dag 10</span>
+					<span>Dag 11</span>
+					<span>Dag 12</span>				
+				</div>
+			</div>
+		</div> 
+	</body>
 </html>

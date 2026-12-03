@@ -35,6 +35,7 @@ function showLeaderboard(data: LeaderboardData) {
   for (const [index, member] of members.entries()) {
     console.log(index, member);
     let row = document.createElement("div");
+    row.style.setProperty("--user-id", `${index}`);
     row.classList.add("row");
     row.classList.add("user-row");
     let now = Date.now() / 1000;
@@ -47,6 +48,7 @@ function showLeaderboard(data: LeaderboardData) {
     rankElement.textContent = (index + 1).toString();
     row.appendChild(rankElement);
     let nameElement = document.createElement("span");
+    nameElement.classList.add("name");
     nameElement.textContent = member.name;
     if (member.name === null) {
       nameElement.textContent = "Anonym";

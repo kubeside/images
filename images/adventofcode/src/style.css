@@ -1,17 +1,22 @@
-header{  
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+body {
+    margin: 0;
 }
-
-body{
-  background-color: white;
+.view {
+    display: none;
+    height: 100vh;
 }
-
+:root[data-active-view="hero"] #hero-view {
+    display: grid;
+    place-items: center;
+}
+:root[data-active-view="scoreboard"] #scoreboard-view {
+    display: grid;
+    place-items: center;
+}
 #scores{
   display: grid;
   gap: 10px;
   grid-template-columns: repeat(14, max-content);
-  align-self: flex-start;
 }
 
 .row{
@@ -33,6 +38,9 @@ body{
   font-weight: bold;
 }
 
+.join-code-info {
+    font-size: 2rem;
+}
 .join-code{
   padding: 5px;
   background-color: rgb(189, 186, 186);
@@ -42,22 +50,49 @@ body{
   text-align: center;
 }
 
-.subtitle{  
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+#refresh-warning {
+    position: absolute;
+    right: 0;
+    top: 0px;
+    padding: 10px;
 }
-
 #last-refresh{
   padding: 5px;
   background-color: rgb(189, 186, 186);
   font-weight: normal;
+  box-sizing: border-box;
 }
 
-#content{
-  display: flex;
-  gap: 15px;
+#background {
+    position: absolute;
+    z-index: -50;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
 }
-
-
-
-
+.domain-suffix {
+    font-weight: 300;
+}
+.main-title {
+    font-size: 5rem;
+    animation: z-spin 5s infinite forwards;
+    color: red;
+    text-shadow:
+   -1px -1px 0 #000,  
+    1px -1px 0 #000,
+    -1px 1px 0 #000,
+     1px 1px 0 #000;
+}
+@keyframes z-spin {
+    0% {
+        transform: rotateY(0deg);
+    }
+    100% {
+        transform: rotateY(360deg);
+    }
+}
+.user-row > .name {
+    animation: z-spin 5s forwards;
+    animation-delay: calc(var(--user-id) * 0.25s) !important;
+}
