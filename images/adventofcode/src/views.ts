@@ -13,4 +13,4 @@ function setView(view: string): void {
     console.log(`set view to ${view}`);
     document.documentElement.dataset.activeView = view;
 }
-main();
+// main();

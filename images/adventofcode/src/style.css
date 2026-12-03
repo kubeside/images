@@ -51,6 +51,22 @@ body {
 
 .star{
   text-align: center;
+  animation: wiggle infinite 1s;
+}
+
+@keyframes wiggle {
+    0% {
+        transform: rotateZ(0deg);
+    }
+    25% {
+        transform: rotateZ(-10deg);
+    }
+    75% {
+        transform: rotateZ(10deg);
+    }
+    100% {
+        transform: rotateZ(0deg);
+    }
 }
 
 #refresh-warning {
